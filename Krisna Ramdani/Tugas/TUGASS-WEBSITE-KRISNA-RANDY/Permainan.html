@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+     <marquee><h3>Selamat Datang Di Situs GACORRR123</h3></marquee>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <!-- MENU KIRI -->
+      <aside class="left">
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="index.html"><h4>🏠Home</h4></a></li>
+          <li><a href="Permainan.html"><h4>🎰Permainan</h4></a></li>
+          <li><a href="MediaSosial.html"><h4>🌐Media Sosial</h4></a></li>
+        </ul>
+      </aside>
+
+      <!-- KONTEN TENGAH -->
+      <section class="middle">
+       <h1>🎰 Gacor MAXWIIIIN!!!🎰</h1>
+
+<div class="container1">
+  <div class="spin-box" id="box1">0</div>
+  <div class="spin-box" id="box2">0</div>
+  <div class="spin-box" id="box3">0</div>
+</div>
+
+<button onclick="spin()">SPIN</button>
+
+<script>
+  function spin() {
+    const boxes = [
+      document.getElementById('box1'),
+      document.getElementById('box2'),
+      document.getElementById('box3')
+    ];
+
+    boxes.forEach(box => box.style.transform = "scale(1.2)");
+
+    let counter = 0;
+    const spinInterval = setInterval(() => {
+      boxes.forEach(box => {
+        box.textContent = Math.floor(Math.random() * 10); // angka 0–9
+      });
+      counter++;
+      if (counter > 25) { // berhenti setelah beberapa kali ganti
+        clearInterval(spinInterval);
+        const hasil = boxes.map(() => Math.floor(Math.random() * 10));
+        boxes.forEach((box, i) => {
+          box.textContent = hasil[i];
+          box.style.transform = "scale(1)";
+        });
+        alert("GACOR!!!!!!: " + hasil.join(" - "));
+      }
+    }, 100);
+  }
+</script>
+    
+
+      </section>
+      <aside class="right">
+               <h2>LEADERBOARD</h2>
+        <ul>
+          <li><a href="Pemain Kelas Atas.html"><h4>🏆Pemain Kelas Atas</a></li>
+          <li><a href="Pemain Kelas Menengah.html"><h4>🥈Pemain Kelas Menengah</a></li>
+          <li><a href="Pemain Kelas Bawah.html"><h4>🥉Pemain Kelas Bawah</a></li>
+        </ul>
+      </aside>
+    </div>
+
+   <!-- FOOTER -->
+    <footer class="footer">
+      <p>Copyright &copy; 2025Krisna Dan Randy </p>
+    </footer>
+  </div>
+</body>
+</html>
